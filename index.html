@@ -394,19 +394,41 @@ function goToAftermarket() {
   window.open('https://www.aftermarket.pl/domena/' + currentDomain + '/', '_blank');
   closeModal();
 }
-  function submitForm(e) {
+  async function submitForm(e) {
     e.preventDefault();
     const form = document.getElementById('leadForm');
-    const name = form.querySelector('[name="name"]').value;
-    const domain = form.querySelector('[name="domain"]').value;
-    const message = form.querySelector('[name="message"]').value;
-    const subject = encodeURIComponent('Zapytanie o domenę: ' + (domain || 'domena'));
-    const body = encodeURIComponent('Imię/Firma: ' + name + '\n\nDomena: ' + (domain || '') + '\n\nWiadomość:\n' + message);
-    window.location.href = 'mailto:k' + 'rupa' + 'mietek@gma' + 'il.com?subject=' + subject + '&body=' + body;
-    setTimeout(function(){
-      form.style.display = 'none';
-      document.getElementById('successMsg').style.display = 'block';
-    }, 500);
+    const btn = form.querySelector('.form-submit');
+    btn.disabled = true;
+    btn.textContent = 'Wysyłanie…';
+    const data = {
+      access_key: '64eb39ff-c4cb-48c8-ba3b-34fde98c8958',
+      subject: 'Zapytanie o domenę: ' + (form.querySelector('[name="domain"]').value || 'fotografik.pl'),
+      name: form.querySelector('[name="name"]').value,
+      email: form.querySelector('[name="email"]').value,
+      domain: form.querySelector('[name="domain"]').value,
+      message: form.querySelector('[name="message"]').value,
+      botcheck: ''
+    };
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+        body: JSON.stringify(data)
+      });
+      const json = await res.json();
+      if (json.success) {
+        form.style.display = 'none';
+        document.getElementById('successMsg').style.display = 'block';
+      } else {
+        btn.disabled = false;
+        btn.textContent = 'Wyślij zapytanie →';
+        alert('Błąd wysyłania. Spróbuj ponownie.');
+      }
+    } catch(err) {
+      btn.disabled = false;
+      btn.textContent = 'Wyślij zapytanie →';
+      alert('Błąd połączenia. Sprawdź internet i spróbuj ponownie.');
+    }
   }
 </script>
 </body>
