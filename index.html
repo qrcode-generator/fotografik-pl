@@ -31,10 +31,11 @@ nav { position:fixed; top:0; left:0; right:0; z-index:100; background:rgba(8,8,8
 .nav-cta:hover { background:var(--gold-light); }
 
 /* HERO */
-.hero { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:80px 24px 60px; position:relative; overflow:hidden; background-image:url('hero.jpg'); background-size:cover; background-position:center; background-repeat:no-repeat; }
-.hero::after { content:''; position:absolute; inset:0; background:linear-gradient(to bottom, rgba(8,8,8,0.72) 0%, rgba(8,8,8,0.55) 50%, rgba(8,8,8,0.82) 100%); pointer-events:none; z-index:0; }
-.hero > * { position:relative; z-index:1; }
-.hero::before { content:''; position:absolute; top:-30%; left:50%; transform:translateX(-50%); width:700px; height:700px; background:radial-gradient(ellipse,rgba(201,168,76,0.07) 0%,transparent 65%); pointer-events:none; z-index:1; }
+.hero { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:80px 24px 60px; position:relative; overflow:hidden; }
+.hero-bg { position:absolute; inset:-20%; width:140%; height:140%; background-image:url('hero.jpg'); background-size:cover; background-position:center; background-repeat:no-repeat; will-change:transform; z-index:0; }
+.hero::after { content:''; position:absolute; inset:0; background:linear-gradient(to bottom, rgba(8,8,8,0.82) 0%, rgba(8,8,8,0.70) 50%, rgba(8,8,8,0.92) 100%); pointer-events:none; z-index:1; }
+.hero > *:not(.hero-bg) { position:relative; z-index:2; }
+.hero::before { content:''; position:absolute; top:-30%; left:50%; transform:translateX(-50%); width:700px; height:700px; background:radial-gradient(ellipse,rgba(201,168,76,0.07) 0%,transparent 65%); pointer-events:none; z-index:2; }
 .hero-eyebrow { display:flex; align-items:center; gap:12px; margin-bottom:32px; }
 .hero-line { width:32px; height:1px; background:var(--gold); opacity:0.5; }
 .hero-eyebrow span { font-size:0.85rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold-light); font-weight:700; opacity:1; text-shadow:0 0 20px rgba(201,168,76,0.4); }
@@ -178,6 +179,7 @@ footer { border-top:1px solid rgba(255,255,255,0.05); padding:32px 40px; display
 </nav>
 
 <section class="hero">
+  <div class="hero-bg" id="heroBg"></div>
   <div class="hero-eyebrow">
     <div class="hero-line"></div>
     <span>Domena na sprzedaż</span>
@@ -361,6 +363,16 @@ footer { border-top:1px solid rgba(255,255,255,0.05); padding:32px 40px; display
 </div>
 
 <script>
+// Paralaks
+(function(){
+  var bg = document.getElementById('heroBg');
+  if(!bg) return;
+  window.addEventListener('scroll', function(){
+    var offset = window.pageYOffset;
+    bg.style.transform = 'translateY(' + (offset * 0.35) + 'px)';
+  }, {passive: true});
+})();
+
 var currentDomain = 'fotografik.pl';
 function scrollToForm() {
   document.getElementById('contact').scrollIntoView({behavior:'smooth'});
